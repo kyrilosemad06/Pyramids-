@@ -81,3 +81,8 @@
   .public-title-first{font-size:clamp(26px,7vw,32px)}
   .public-title-second{font-size:clamp(16px,4.4vw,19px)}
 }
+
+/* Desktop-only: make the headline backdrop a full-width hero layer. */
+@media(min-width:851px){
+  .public-copy{top:auto;bottom:44px;left:0;right:0;transform:none;width:100%;max-width:none;padding:16px clamp(24px,7vw,120px) 18px;border:0;border-radius:0;box-shadow:none;backdrop-filter:none;background:linear-gradient(90deg,rgba(3,18,39,.08) 0%,rgba(3,18,39,.56) 8%,rgba(3,18,39,.78) 24%,rgba(3,18,39,.8) 50%,rgba(3,18,39,.78) 76%,rgba(3,18,39,.56) 92%,rgba(3,18,39,.08) 100%)}
+}
