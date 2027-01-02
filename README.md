@@ -23,7 +23,7 @@ See [the technical audit](docs/TECHNICAL_AUDIT.md) and [the integration checklis
 index.html                 Static entry point
 app.js                     Existing prototype UI and sample interactions
 styles.css                 Responsive styles and ThmanyahSans font setup
-public/                    Pyramids crest and Arabic font files
+public/                    Crest, Arabic fonts, banner, and bundled catalog photos
 vercel.json                Current static-site routing
 supabase/migrations/       Initial database schema and RLS baseline
                            Sky Blue Stand campaigns and secure voting

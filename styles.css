@@ -39,3 +39,22 @@
 .public-copy h1.public-title{display:flex;flex-direction:column;gap:.24em;line-height:1.32;margin:14px 0 24px}
 .public-copy h1.public-title.arabic{gap:.3em;line-height:1.42}
 
+
+/* Branded home hero using the supplied club banner. */
+.public-hero{position:relative;display:block;height:clamp(520px,44vw,680px);min-height:0;overflow:hidden;padding:0;background:#06172d}
+.public-hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center center}
+.public-copy{position:absolute;top:42%;left:0;right:0;max-width:none;margin:0;padding:26px clamp(18px,6vw,88px);display:flex;align-items:center;flex-direction:column;text-align:center;background:linear-gradient(90deg,rgba(3,18,39,0) 0%,rgba(3,18,39,.88) 9%,rgba(3,18,39,.91) 50%,rgba(3,18,39,.88) 91%,rgba(3,18,39,0) 100%)}
+.public-copy .eyebrow:empty{display:none}
+.public-copy h1.public-title{display:flex;align-items:center;flex-direction:column;gap:13px;max-width:none;margin:0 0 17px;font-size:clamp(32px,3.35vw,52px);line-height:1.3;font-weight:800;text-align:center}
+.public-title-line{display:block;white-space:nowrap}
+.public-title-first{font-size:1em;font-weight:800;color:#fff}
+.public-title-second{font-size:clamp(21px,2.45vw,37px);font-weight:700;color:#fff}
+.public-title .sky-word{color:#66c8ff}
+.public-copy>p{max-width:1050px;margin:0 0 18px;font-size:clamp(14px,1.35vw,18px);line-height:1.8;color:#e7f2ff}
+.public-copy .hero-actions{justify-content:center;gap:12px;margin:0}
+@media(max-width:850px){.public-hero{height:590px}.public-copy{top:37%;padding:22px 20px;background:rgba(3,18,39,.84)}.public-title-second{font-size:clamp(18px,3.6vw,30px)}}
+@media(max-width:600px){.public-hero{height:620px}.public-copy{top:35%;padding:20px 14px;background:rgba(3,18,39,.88)}.public-copy h1.public-title{gap:10px;margin-bottom:13px}.public-title-first{font-size:clamp(27px,7vw,36px)}.public-title-second{font-size:clamp(16px,4.4vw,22px)}.public-copy>p{font-size:14px;line-height:1.7;margin-bottom:16px}.public-copy .hero-actions{flex-wrap:wrap}}
+
+.public-copy{background:linear-gradient(90deg,rgba(3,18,39,0) 0%,rgba(3,18,39,.98) 7%,rgba(3,18,39,.98) 93%,rgba(3,18,39,0) 100%);border-block:1px solid #bed9f62b}
+@media(max-width:850px){.public-copy{background:rgba(3,18,39,.97)}}
+
