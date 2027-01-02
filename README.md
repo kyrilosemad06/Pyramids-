@@ -26,6 +26,7 @@ styles.css                 Responsive styles and ThmanyahSans font setup
 public/                    Pyramids crest and Arabic font files
 vercel.json                Current static-site routing
 supabase/migrations/       Initial database schema and RLS baseline
+                           Sky Blue Stand campaigns and secure voting
 docs/                      Audit and activation checklist
 .env.example               Variable names only; no secret values
 ```
@@ -44,6 +45,14 @@ Open `index.html` in a modern browser. The current frontend does not require pac
 6. Verify RLS with separate anonymous, regular-user, and staff test accounts before connecting the UI.
 
 The migration is a schema foundation. It has not been applied to a live Supabase project, and it does not by itself connect the existing frontend or enable real workflows.
+
+## The Sky Blue Stand
+
+The member navigation now includes a bilingual Sky Blue Stand concept page and the admin navigation includes a clearly locked management preview. It contains no live campaign, vote totals, or points claims. Voting and submission controls remain disabled until the frontend is connected to the backend and staff publish an authorized campaign.
+
+`supabase/migrations/0002_sky_blue_stand.sql` adds campaign records, three-option-capable TIFO/kit options, moderated ideas, vote uniqueness, private media buckets, campaign results, server-side participation points, and notification/audit hooks. Apply it after `0001_core_schema.sql` in a development project and test with separate accounts before enabling the user interface.
+
+The hero currently uses an original CSS stadium concept treatment rather than a match photograph. The built-in image-generation tool was unavailable in this session, so no synthetic crowd photo has been added or presented as a real club image.
 
 ## Environment variables
 

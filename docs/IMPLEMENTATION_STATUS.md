@@ -10,11 +10,14 @@ This report describes only what is included in this package. It does not claim t
 - Added `.env.example` with public versus trusted-secret separation.
 - Added an initial relational Supabase schema covering accounts/profiles, roles, membership, loyalty, reward redemption, referrals, matches/check-in sessions, scouting, newborn requests, products/orders/payments, media/commentary, campus/internships/events, partners/offers/coupons, notifications, and audit records.
 - Added a transaction-safe `redeem_reward` database function and baseline RLS policies.
+- Added bilingual Sky Blue Stand navigation, responsive campaign concept cards, and a locked admin preview inside the existing application structure.
+- Added a second migration for Sky Blue Stand campaign types, submissions, unique voting, private media buckets, points rules, aggregate results, status history, audit entries, and notifications.
 - Documented external accounts, credentials, club approvals, and Vercel settings required to continue.
 
 ## Not yet implemented or verified
 
 - Supabase project setup, migration application, database-policy verification, or a live connection from the current frontend.
+- Live Sky Blue Stand campaign creation, voting, uploads, result display, notifications, or admin management; the UI stays read-only until the backend is configured.
 - Signup/login/reset flows, protected routes, user-specific membership cards, validated QR credentials, or server-side points earning.
 - Full order creation, inventory reservation, payment checkout and signed webhook processing.
 - Secure stadium check-in token issuance/validation.
@@ -32,3 +35,10 @@ This report describes only what is included in this package. It does not claim t
 4. Implement and test the requested workflows in stages with fake demo records clearly separated from real accounts.
 5. Obtain the club, payment, stadium, media, partner, and shipping approvals/credentials listed in `INTEGRATION_CHECKLIST.md`.
 6. Run the full user/admin/security test suite before production activation.
+
+## Sky Blue Stand-specific status
+
+- Implemented as an integrated UI concept, not a separate app. Demo campaign data and fake percentages are intentionally absent.
+- PostgreSQL schema and secure voting/points foundation are drafted in migration `0002_sky_blue_stand.sql`.
+- Migration execution, exact-three-option publish validation, authenticated UI calls, signed media playback, rate limits, campaign-close notifications, and security testing remain outstanding.
+- The requested cinematic crowd image was not created because the built-in image-generation tool was unavailable. CSS concept art is labeled as illustrative, not as a real Pyramids FC photo.
