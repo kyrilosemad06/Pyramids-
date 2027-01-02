@@ -1,10 +1,10 @@
 # PYRAMIDS+
 
-**More Than a Club.** The repository currently contains the original bilingual static prototype plus an initial Supabase/PostgreSQL backend foundation.
+**More Than a Club.** The repository contains a bilingual static investor demo. SQL migrations are retained as a separate, unconnected backend foundation; the browser demo does not contact or require them.
 
 ## Current status
 
-The static site remains the main application. Its pages, language switcher, responsive layout, Pyramids crest, and supplied ThmanyahSans font are preserved. The browser prototype still contains sample data and demo interactions; it does not yet use the new SQL schema. This package therefore is **not a production-ready platform** and must not be used to process real memberships, points, documents, payments, orders, or check-ins.
+The static site is an investor-facing prototype. A public landing page explains the platform, and a sign-in page accepts only the three fictional demo accounts below. Each account has separate points, credits, and participation state. Purchases, voting, reward redemption, check-ins, and the first-login walkthrough run in the browser and save to localStorage. No signup, SQL, API, payment, or real account service is connected. This package is **not production-ready** and must not process real memberships, points, documents, payments, orders, or check-ins.
 
 ## Architecture recommendation
 
@@ -35,6 +35,20 @@ docs/                      Audit and activation checklist
 
 Open `index.html` in a modern browser. The current frontend does not require package installation. Features that mention demonstration mode are not connected to a real account or backend.
 
+
+## Investor demo accounts
+
+Open `index.html` and choose **Sign in**. These fictional accounts are preloaded:
+
+| Persona | Email | Password |
+| --- | --- | --- |
+| Karim Hassan · Blue member | `karim@pyramidsplus.demo` | `PyrDemo1!` |
+| Mariam Adel · VIP member | `mariam@pyramidsplus.demo` | `PyrDemo2!` |
+| Omar Samy · Admin preview | `omar@pyramidsplus.demo` | `PyrDemo3!` |
+
+The sign-in screen also has buttons to fill each account automatically. Each persona sees its own starting points and EGP demo credits. Store purchases deduct credits; reward redemption deducts points; a Sky Blue Stand vote adds 10 points and increases the displayed sample count. The first login for each persona opens a four-step guide with **Skip** and **Next** controls.
+
+All state stays in this browser's localStorage. To reset the demo, clear site data for the page in the browser and reload. Since these are public demo credentials and browser values, they are not secure accounts and must never be used for real money or personal data.
 ## Supabase database foundation
 
 1. Create a separate Supabase development project.
@@ -48,7 +62,7 @@ The migration is a schema foundation. It has not been applied to a live Supabase
 
 ## The Sky Blue Stand
 
-The member navigation now includes a bilingual Sky Blue Stand concept page and the admin navigation includes a clearly locked management preview. It contains no live campaign, vote totals, or points claims. Voting and submission controls remain disabled until the frontend is connected to the backend and staff publish an authorized campaign.
+The bilingual Sky Blue Stand page includes fictional sample campaigns and vote totals. A demo account can vote once in each campaign; the local count increases and the account receives 10 demo points. These values are stored in browser localStorage and are not live campaign results.
 
 `supabase/migrations/0002_sky_blue_stand.sql` adds campaign records, three-option-capable TIFO/kit options, moderated ideas, vote uniqueness, private media buckets, campaign results, server-side participation points, and notification/audit hooks. Apply it after `0001_core_schema.sql` in a development project and test with separate accounts before enabling the user interface.
 
