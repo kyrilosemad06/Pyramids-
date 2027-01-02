@@ -36,19 +36,12 @@ docs/                      Audit and activation checklist
 Open `index.html` in a modern browser. The current frontend does not require package installation. Features that mention demonstration mode are not connected to a real account or backend.
 
 
-## Investor demo accounts
+## Local prototype
 
-Open `index.html` and choose **Sign in**. These fictional accounts are preloaded:
+This static prototype has three member personas for private walkthroughs. The login screen intentionally does not publish account names or credentials. The application stores its interaction state in the visitor’s browser.
 
-| Persona | Email | Password |
-| --- | --- | --- |
-| Karim Hassan · Blue member | `karim@pyramidsplus.demo` | `PyrDemo1!` |
-| Mariam Adel · VIP member | `mariam@pyramidsplus.demo` | `PyrDemo2!` |
-| Omar Samy · Admin preview | `omar@pyramidsplus.demo` | `PyrDemo3!` |
+See [image credits](docs/IMAGE_CREDITS.md) for the photographs used in the stand and store.
 
-The sign-in screen also has buttons to fill each account automatically. Each persona sees its own starting points and EGP demo credits. Store purchases deduct credits; reward redemption deducts points; a Sky Blue Stand vote adds 10 points and increases the displayed sample count. The first login for each persona opens a four-step guide with **Skip** and **Next** controls.
-
-All state stays in this browser's localStorage. To reset the demo, clear site data for the page in the browser and reload. Since these are public demo credentials and browser values, they are not secure accounts and must never be used for real money or personal data.
 ## Supabase database foundation
 
 1. Create a separate Supabase development project.
