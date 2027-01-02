@@ -1,16 +1,76 @@
 # PYRAMIDS+
 
-A standalone bilingual (Arabic RTL / English LTR) interactive web prototype.
+**More Than a Club.** The repository currently contains the original bilingual static prototype plus an initial Supabase/PostgreSQL backend foundation.
 
-## Open
+## Current status
 
-Open `index.html` in a modern browser. No package install or build step is required.
+The static site remains the main application. Its pages, language switcher, responsive layout, Pyramids crest, and supplied ThmanyahSans font are preserved. The browser prototype still contains sample data and demo interactions; it does not yet use the new SQL schema. This package therefore is **not a production-ready platform** and must not be used to process real memberships, points, documents, payments, orders, or check-ins.
 
-## Demo behavior
+## Architecture recommendation
 
-- Use the language control in the top bar to switch languages. The selection persists in browser storage.
-- Use the Admin dashboard switch at the bottom of the sidebar to explore sample admin pages.
-- Reward redemption and stadium check-in update the demo points balance in browser storage.
-- Forms, offer codes and admin controls show local sample states. There is no authentication, database, payment, streaming, QR validation or club system connected.
+- Vercel serves the existing static frontend.
+- Supabase Auth provides account and session management.
+- Supabase Postgres stores application records and applies Row Level Security.
+- Supabase Storage holds media and private documents in separate buckets.
+- Trusted Postgres functions or Edge Functions perform atomic, privileged actions.
+- Third-party payment, email, video, partner, and stadium providers remain separate integrations and require credentials and approvals.
 
-The supplied Pyramids crest and ThmanyahSans WOFF2 weights are included under `public/`.
+See [the technical audit](docs/TECHNICAL_AUDIT.md) and [the integration checklist](docs/INTEGRATION_CHECKLIST.md).
+
+## Current repository layout
+
+```text
+index.html                 Static entry point
+app.js                     Existing prototype UI and sample interactions
+styles.css                 Responsive styles and ThmanyahSans font setup
+public/                    Pyramids crest and Arabic font files
+vercel.json                Current static-site routing
+supabase/migrations/       Initial database schema and RLS baseline
+docs/                      Audit and activation checklist
+.env.example               Variable names only; no secret values
+```
+
+## Run the existing prototype locally
+
+Open `index.html` in a modern browser. The current frontend does not require package installation. Features that mention demonstration mode are not connected to a real account or backend.
+
+## Supabase database foundation
+
+1. Create a separate Supabase development project.
+2. Review `supabase/migrations/0001_core_schema.sql` with the project owner and security reviewer.
+3. Apply it in the development project using the Supabase CLI migration workflow or SQL editor.
+4. Configure Auth redirect URLs and email verification.
+5. Add staff roles only through a trusted administrative process.
+6. Verify RLS with separate anonymous, regular-user, and staff test accounts before connecting the UI.
+
+The migration is a schema foundation. It has not been applied to a live Supabase project, and it does not by itself connect the existing frontend or enable real workflows.
+
+## Environment variables
+
+`.env.example` documents planned variable names. The current static site does not read these values yet. Never put a service-role key, payment secret, or webhook secret in browser code or commit a populated `.env` file.
+
+Public frontend settings planned for a future Vite/Supabase client integration:
+
+- `VITE_SUPABASE_URL`
+- `VITE_SUPABASE_ANON_KEY`
+
+Trusted-only settings, to be used only by a server or Edge Function:
+
+- `SUPABASE_SERVICE_ROLE_KEY`
+- Provider credentials documented in the integration checklist.
+
+## Vercel deployment
+
+The current Vercel project serves the repository root (`.`), which contains `index.html`. Keep Output Directory set to `.` for this static version. If a Vite build is introduced later, configure `npm run build` and set Output Directory to `dist` in the same change. The catch-all rewrite in `vercel.json` must be reviewed if routing architecture changes.
+
+## Security notes
+
+- Browser storage and frontend validation are not trusted for points or eligibility.
+- The database migration denies direct client changes to points ledgers, roles, payment state, check-ins, and orders.
+- Reward redemption is represented by a transaction-safe database function, but it needs development-project testing and an authenticated Supabase client before use.
+- Private document Storage buckets, signed access, upload limits, retention, deletion, and guardian consent still need configuration and review.
+- No production admin user, payment provider, partner, media provider, ticketing source, or club approval is configured.
+
+## Testing
+
+The SQL migration and its policies must be exercised in a disposable Supabase project with anonymous, member, and staff accounts before production use. Required workflow and security checks are listed in the master request and should be added to automated tests as the frontend/API integration is implemented. No test result should be reported as passing unless it was run against the applicable service and role.
